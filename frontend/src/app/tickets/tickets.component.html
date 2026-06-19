@@ -563,8 +563,8 @@
         </ng-container>
         
         <ng-template #noActiveTicket>
-          <!-- Both TECHNICIAN and STOCK_MANAGER can create tickets -->
-          <button *ngIf="currentUser?.role === 'TECHNICIAN' || currentUser?.role === 'STOCK_MANAGER'" class="flex-[2] px-6 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-sm font-black uppercase tracking-widest transition-all shadow-xl shadow-indigo-200" (click)="openTicketModal()">
+          <!-- All users can create tickets -->
+          <button class="flex-[2] px-6 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-sm font-black uppercase tracking-widest transition-all shadow-xl shadow-indigo-200" (click)="openTicketModal()">
             {{ currentUser?.role === 'TECHNICIAN' ? 'Create & Start Working' : 'Create a Ticket' }}
           </button>
         </ng-template>

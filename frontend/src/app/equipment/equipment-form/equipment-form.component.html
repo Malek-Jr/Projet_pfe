@@ -1002,10 +1002,10 @@
           <h4>Storage Information</h4>
           <div class="input-grid">
             <div class="input-group full-width" style="grid-column: span 2;">
-              <label>Shelf Assignment <span class="required">*</span></label>
+              <label>Shelf Assignment</label>
               <select [(ngModel)]="formData.shelfId"
                 [disabled]="formData.status !== 'Available' && formData.status !== 'In Stock'">
-                <option value="" disabled>Select an available shelf</option>
+                <option value="">Unassigned (Select later)</option>
                 <option *ngIf="formData.status === 'Maintenance'" value="MAINTENANCE_AREA">Maintenance Area</option>
                 <option *ngIf="formData.status === 'Broken' || formData.status === 'Unrepairable'" value="SCRAP_YARD">Scrap Yard</option>
                 <option *ngIf="formData.status === 'Out of Stock'" value="OUT_OF_STOCK">Out of Stock</option>
@@ -1023,17 +1023,7 @@
               <div class="hint error" *ngIf="formData.type && availableShelves.length === 0"
                 style="font-size: 12px; color: #ef4444; margin-top: 4px;">No available shelves for this type/quantity
               </div>
-              <div class="hint error"
-                *ngIf="(formData.status === 'Available' || formData.status === 'In Stock') && (!formData.shelfId || formData.shelfId === '')"
-                style="font-size: 12px; color: #ef4444; margin-top: 4px; font-weight: 600;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="3" style="margin-right: 4px; vertical-align: middle;">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="12" y1="8" x2="12" y2="12"></line>
-                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                </svg>
-                Please select a shelf assignment for available equipment.
-              </div>
+            
             </div>
           </div>
         </div>
@@ -1145,6 +1135,45 @@
     </div>
   </div>
 </ng-container>
+
+  <!-- ════════ UNASSIGNED WARNING MODAL ════════ -->
+  <div *ngIf="showUnassignedWarning" (click)="$event.stopPropagation()"
+    style="position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: rgba(15,23,42,0.55); backdrop-filter: blur(4px);">
+    <div style="background: #fff; border-radius: 20px; padding: 32px 36px; max-width: 420px; width: 90%; box-shadow: 0 25px 60px rgba(0,0,0,0.25); text-align: center;" (click)="$event.stopPropagation()">
+
+      <!-- Warning icon -->
+      <div style="width: 64px; height: 64px; border-radius: 50%; background: #fffbeb; border: 2px solid #fcd34d; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+          stroke="#d97706" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+
+      <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0 0 10px;">Unassigned Equipment</h3>
+
+      <p style="font-size: 0.92rem; color: #64748b; line-height: 1.6; margin: 0 0 20px;">
+        <strong style="color: #d97706; font-size: 1.1rem;">1</strong>
+        equipment item will be updated
+        <strong>without a storage assignment</strong>.
+        It will be saved with shelf ID marked as <code style="background:#f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem;">Unassigned</code>.
+      </p>
+
+      <p style="font-size: 0.82rem; color: #94a3b8; margin: 0 0 24px;">You can assign a shelf later from the equipment management page.</p>
+
+      <button type="button" (click)="$event.stopPropagation(); confirmUnassigned()"
+        style="width: 100%; padding: 12px; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; letter-spacing: 0.3px; transition: opacity 0.2s;"
+        onmouseenter="this.style.opacity='0.9'" onmouseleave="this.style.opacity='1'">
+        Understood, Continue Anyway
+      </button>
+
+      <button type="button" (click)="$event.stopPropagation(); showUnassignedWarning = false"
+        style="width: 100%; padding: 10px; margin-top: 10px; background: none; color: #64748b; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 0.9rem; cursor: pointer; font-weight: 500;">
+        Go Back &amp; Assign
+      </button>
+    </div>
+  </div>
 
 <!-- Install Part Modal Overlay -->
 <div class="install-modal-overlay" *ngIf="showInstallModal" (click)="showInstallModal = false">

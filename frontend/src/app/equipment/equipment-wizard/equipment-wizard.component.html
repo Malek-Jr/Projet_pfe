@@ -1156,13 +1156,13 @@
 
       <p style="font-size: 0.82rem; color: #94a3b8; margin: 0 0 24px;">You can assign a shelf later from the equipment management page.</p>
 
-      <button type="button" (click)="confirmUnassigned()"
+      <button type="button" (click)="$event.stopPropagation(); confirmUnassigned()"
         style="width: 100%; padding: 12px; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; letter-spacing: 0.3px; transition: opacity 0.2s;"
         onmouseenter="this.style.opacity='0.9'" onmouseleave="this.style.opacity='1'">
         Understood, Continue Anyway
       </button>
 
-      <button type="button" (click)="showUnassignedWarning = false"
+      <button type="button" (click)="$event.stopPropagation(); showUnassignedWarning = false"
         style="width: 100%; padding: 10px; margin-top: 10px; background: none; color: #64748b; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 0.9rem; cursor: pointer; font-weight: 500;">
         Go Back &amp; Assign
       </button>

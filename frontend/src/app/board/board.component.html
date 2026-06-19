@@ -31,517 +31,271 @@
 
     <nav class="sidebar-nav">
 
-      <!-- Dashboard -->
-      <a href="javascript:void(0)" class="nav-item"
-        [ngClass]="activeTab === 'dashboard' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('dashboard')" title="Dashboard">
+      <!-- ==================== COMMON TO ALL ==================== -->
+      <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'dashboard' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('dashboard')" title="Dashboard">
         <span *ngIf="activeTab === 'dashboard'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect>
         </svg>
-        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">{{
-          t('Dashboard') }}</span>
+        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">{{ t('Dashboard') }}</span>
       </a>
 
-      <!-- Section Label -->
-      <p class="nav-section-label"
-        *ngIf="!isSidebarCollapsed && user?.role !== 'TECHNICIAN' && user?.role !== 'IT_MANAGER'">{{ t('Inventory') }}
-      </p>
-      <!-- Employees (HR Role only) -->
-      <a href="javascript:void(0)" class="nav-item" [class.active]="activeTab === 'employees'"
-        *ngIf="user?.role === 'HR'" (click)="navigateToTab('employees')" title="Employees">
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-          <circle cx="9" cy="7" r="4"></circle>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'alerts' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('alerts')" title="Alerts">
+        <span *ngIf="activeTab === 'alerts'" class="nav-item-indicator"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path>
         </svg>
-        <span class="nav-label">{{ t('Employees') }}</span>
-      </a>
-      <!-- Stock -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role !== 'TECHNICIAN' && user?.role !== 'IT_MANAGER'"
-        [ngClass]="activeTab === 'stock' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('stock')"
-        title="Stock">
-        <span *ngIf="activeTab === 'stock'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path
-            d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-          <path d="m3.3 7 8.7 5 8.7-5" />
-          <path d="M12 22V12" />
-        </svg>
-        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">{{
-          t('Stock') }}</span>
+        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Alerts</span>
       </a>
 
-      <!-- Inventory with Sub-options -->
-      <div *ngIf="user?.role !== 'TECHNICIAN' && user?.role !== 'IT_MANAGER'">
-        <a href="javascript:void(0)" class="nav-item"
-          [ngClass]="(activeTab === 'equipment' && selectedNatureFilter === '') ? 'nav-item-active' : 'nav-item-default'"
-          (click)="clearFiltersAndGoToEquipment()" title="Inventory">
-          <span *ngIf="activeTab === 'equipment' && selectedNatureFilter === ''" class="nav-item-indicator"></span>
-          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-            <polyline points="14 2 14 8 20 8" />
-            <path d="M8 13h8" />
-            <path d="M8 17h8" />
-            <path d="M10 9H8" />
+      <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'schedule' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('schedule')" title="Schedule">
+        <span *ngIf="activeTab === 'schedule'" class="nav-item-indicator"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Schedule</span>
+      </a>
+
+      <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'personal-requests' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('personal-requests')" title="Personal Requests">
+        <span *ngIf="activeTab === 'personal-requests'" class="nav-item-indicator"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path>
+        </svg>
+        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Personal Requests</span>
+      </a>
+
+      <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'reports' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('reports')" title="Reports">
+        <span *ngIf="activeTab === 'reports'" class="nav-item-indicator"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Reports</span>
+      </a>
+
+      <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'tickets' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('tickets')" title="Support Tickets">
+        <span *ngIf="activeTab === 'tickets'" class="nav-item-indicator"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><line x1="12" y1="9" x2="12" y2="15"></line>
+        </svg>
+        <div class="nav-item-label flex items-center justify-between flex-1 overflow-hidden" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">
+          <span class="!w-auto !opacity-100">Tickets</span>
+          <span *ngIf="activeTicketCount > 0" class="px-1.5 py-0.5 bg-red-500 text-white text-[9px] font-bold rounded-full flex-shrink-0">{{ activeTicketCount }}</span>
+        </div>
+        <span *ngIf="isSidebarCollapsed && activeTicketCount > 0" class="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-red-500 ring-2 ring-[var(--bg-sidebar)] text-[7px] font-bold text-white">{{ activeTicketCount }}</span>
+      </a>
+
+      <!-- ==================== STOCK MANAGER & ADMIN ==================== -->
+      <ng-container *ngIf="user?.role === 'STOCK_MANAGER' || user?.role === 'ADMIN'">
+        <p class="nav-section-label" *ngIf="!isSidebarCollapsed">Stock Management</p>
+        
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'stock' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('stock')" title="Stock">
+          <span *ngIf="activeTab === 'stock'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" />
           </svg>
-          <span class="nav-item-label-flex" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">{{
-            t('Inventory') }}</span>
-          <svg *ngIf="!isSidebarCollapsed" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-            class="nav-chevron" [class.rotate-90]="activeTab === 'equipment'">
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Stock (Shelves)</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="(activeTab === 'equipment' && selectedNatureFilter === '') ? 'nav-item-active' : 'nav-item-default'" (click)="clearFiltersAndGoToEquipment()" title="Inventory">
+          <span *ngIf="activeTab === 'equipment' && selectedNatureFilter === ''" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><path d="M8 13h8" /><path d="M8 17h8" /><path d="M10 9H8" />
+          </svg>
+          <span class="nav-item-label-flex" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Inventory</span>
+          <svg *ngIf="!isSidebarCollapsed" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="nav-chevron" [class.rotate-90]="activeTab === 'equipment'">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </a>
         <div class="nav-sub-list" *ngIf="activeTab === 'equipment' && !isSidebarCollapsed">
-          <a href="javascript:void(0)" class="nav-sub-item"
-            [ngClass]="selectedNatureFilter === 'Asset' ? 'nav-sub-item-active' : 'nav-sub-item-default'"
-            (click)="clearFiltersAndGoToEquipment('Asset')">
-            <div class="nav-sub-dot" [ngClass]="selectedNatureFilter === 'Asset' ? 'bg-blue-400' : 'bg-slate-600'">
-            </div><span>{{ t('Assets') }}</span>
+          <a href="javascript:void(0)" class="nav-sub-item" [ngClass]="selectedNatureFilter === 'Asset' ? 'nav-sub-item-active' : 'nav-sub-item-default'" (click)="clearFiltersAndGoToEquipment('Asset')">
+            <div class="nav-sub-dot" [ngClass]="selectedNatureFilter === 'Asset' ? 'bg-blue-400' : 'bg-slate-600'"></div><span>Assets</span>
           </a>
-          <a href="javascript:void(0)" class="nav-sub-item"
-            [ngClass]="selectedNatureFilter === 'Consumable' ? 'nav-sub-item-active' : 'nav-sub-item-default'"
-            (click)="clearFiltersAndGoToEquipment('Consumable')">
-            <div class="nav-sub-dot" [ngClass]="selectedNatureFilter === 'Consumable' ? 'bg-blue-400' : 'bg-slate-600'">
-            </div><span>{{ t('Consumables') }}</span>
+          <a href="javascript:void(0)" class="nav-sub-item" [ngClass]="selectedNatureFilter === 'Consumable' ? 'nav-sub-item-active' : 'nav-sub-item-default'" (click)="clearFiltersAndGoToEquipment('Consumable')">
+            <div class="nav-sub-dot" [ngClass]="selectedNatureFilter === 'Consumable' ? 'bg-blue-400' : 'bg-slate-600'"></div><span>Consumables</span>
           </a>
         </div>
-      </div>
 
-      <!-- Categories -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role !== 'TECHNICIAN' && user?.role !== 'IT_MANAGER'"
-        [ngClass]="activeTab === 'categories' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('categories')" title="Equipment Category">
-        <span *ngIf="activeTab === 'categories'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 9h16"></path>
-          <path d="M4 15h16"></path>
-          <path d="M10 3L8 21"></path>
-          <path d="M16 3l-2 18"></path>
-        </svg>
-        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">{{
-          t('Categories') }}</span>
-      </a>
-
-      <!-- Suppliers -->
-      <a href="javascript:void(0)" class="nav-item"
-        *ngIf="user?.role === 'STOCK_MANAGER' || user?.role === 'IT_MANAGER' || user?.role === 'ADMIN'"
-        [ngClass]="activeTab === 'suppliers' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('suppliers')" title="Suppliers">
-        <span *ngIf="activeTab === 'suppliers'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-          <circle cx="9" cy="7" r="4"></circle>
-          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-        </svg>
-        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">{{
-          t('Suppliers') }}</span>
-      </a>
-
-
-
-      <!-- Procurement -->
-      <a href="javascript:void(0)" class="nav-item"
-        *ngIf="user?.role === 'STOCK_MANAGER' || user?.role === 'IT_MANAGER'"
-        [ngClass]="activeTab === 'procurement' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('procurement')" title="Procurement">
-        <span *ngIf="activeTab === 'procurement'" class="nav-item-indicator"></span>
-        <div class="relative">
-          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-            <path d="M3 6h18" />
-            <path d="M16 10a4 4 0 0 1-8 0" />
-            <line x1="12" y1="14" x2="12" y2="18" />
-            <line x1="10" y1="16" x2="14" y2="16" />
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'categories' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('categories')" title="Categories">
+          <span *ngIf="activeTab === 'categories'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9h16"></path><path d="M4 15h16"></path><path d="M10 3L8 21"></path><path d="M16 3l-2 18"></path>
           </svg>
-          <span *ngIf="isSidebarCollapsed && pendingProcurementCount > 0"
-            class="absolute -top-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full bg-emerald-500 ring-2 ring-[var(--bg-sidebar)] text-[7px] font-bold text-white">{{
-            pendingProcurementCount }}</span>
-        </div>
-        <div class="flex-1 flex items-center justify-between overflow-hidden"
-          [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">
-          <span class="nav-item-label !w-auto !opacity-100">{{ t('Procurement') }}</span>
-          <span *ngIf="pendingProcurementCount > 0"
-            class="px-2 py-0.5 bg-emerald-500 text-white text-[10px] font-bold rounded-full ml-2 flex-shrink-0">{{
-            pendingProcurementCount }}</span>
-        </div>
-      </a>
-
-      <!-- Section: Management -->
-      <p class="nav-section-label" *ngIf="!isSidebarCollapsed">{{ t('Management') }}
-      </p>
-
-      <!-- Alerts -->
-      <a href="javascript:void(0)" class="nav-item"
-        [ngClass]="activeTab === 'alerts' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('alerts')"
-        title="Alerts">
-        <span *ngIf="activeTab === 'alerts'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          <path d="M9 12l2 2 4-4"></path>
-        </svg>
-        <span class="nav-item-label"
-          [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Alerts</span>
-      </a>
-
-      <!-- Schedule -->
-      <a href="javascript:void(0)" class="nav-item"
-        [ngClass]="activeTab === 'schedule' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('schedule')" title="Schedule">
-        <span *ngIf="activeTab === 'schedule'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-          <line x1="16" y1="2" x2="16" y2="6"></line>
-          <line x1="8" y1="2" x2="8" y2="6"></line>
-          <line x1="3" y1="10" x2="21" y2="10"></line>
-        </svg>
-        <span class="nav-item-label"
-          [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Schedule</span>
-      </a>
-
-      <!-- Reports -->
-      <a href="javascript:void(0)" class="nav-item"
-        [ngClass]="activeTab === 'reports' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('reports')"
-        title="Reports">
-        <span *ngIf="activeTab === 'reports'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="20" x2="18" y2="10"></line>
-          <line x1="12" y1="20" x2="12" y2="4"></line>
-          <line x1="6" y1="20" x2="6" y2="14"></line>
-        </svg>
-        <span class="nav-item-label"
-          [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Reports</span>
-      </a>
-
-      <!-- Requests Manager -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role !== 'TECHNICIAN' && user?.role !== 'IT_MANAGER'"
-        [ngClass]="activeTab === 'manager-requests' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('manager-requests')" title="Part Requests">
-        <span *ngIf="activeTab === 'manager-requests'" class="nav-item-indicator"></span>
-        <div class="relative">
-          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
-          </svg>
-          <span *ngIf="isSidebarCollapsed && pendingRequestsCount > 0"
-            class="absolute -top-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full bg-blue-600 ring-2 ring-[var(--bg-sidebar)] text-[7px] font-bold text-white">{{
-            pendingRequestsCount }}</span>
-        </div>
-        <div class="flex-1 flex items-center justify-between overflow-hidden"
-          [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">
-          <span class="nav-item-label !w-auto !opacity-100">{{ t('Requests') }}</span>
-          <span *ngIf="pendingRequestsCount > 0"
-            class="px-2 py-0.5 bg-blue-600 text-white text-[10px] font-bold rounded-full ml-2 flex-shrink-0">{{
-            pendingRequestsCount }}</span>
-        </div>
-      </a>
-
-      <!-- Parts (for technicians) -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role === 'TECHNICIAN'"
-        [ngClass]="activeTab === 'parts' && selectedResourceFilter === 'Parts' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="setResourceFilter('Parts')" title="Parts">
-        <span *ngIf="activeTab === 'parts' && selectedResourceFilter === 'Parts'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path
-            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
-          </path>
-          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-          <line x1="12" y1="22.08" x2="12" y2="12"></line>
-        </svg>
-        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">{{
-          t('Parts') }}</span>
-      </a>
-
-      <!-- Software & License -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role === 'IT_MANAGER' || user?.role === 'ADMIN'"
-        [ngClass]="activeTab === 'parts' && selectedResourceFilter === 'Software' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="setResourceFilter('Software')" title="Software & Licenses">
-        <span *ngIf="activeTab === 'parts' && selectedResourceFilter === 'Software'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-          <polyline points="2 17 12 22 22 17"></polyline>
-          <polyline points="2 12 12 17 22 12"></polyline>
-        </svg>
-        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Software &
-          License</span>
-      </a>
-
-
-
-
-      <!-- Departments Overview (for technicians) -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role === 'TECHNICIAN'"
-        [ngClass]="activeTab === 'departments' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('departments')" title="Departments">
-        <span *ngIf="activeTab === 'departments'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="7" width="20" height="14" rx="2" />
-          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-          <line x1="12" y1="12" x2="12" y2="16" />
-          <line x1="10" y1="14" x2="14" y2="14" />
-        </svg>
-        <span class="nav-item-label"
-          [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Departments</span>
-      </a>
-
-      <!-- Devices Monitoring (for technicians) -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role === 'TECHNICIAN'"
-        [ngClass]="activeTab === 'devices' ? 'nav-item-active' : 'nav-item-default'" (click)="openAllDevices()"
-        title="Devices">
-        <span *ngIf="activeTab === 'devices'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-          <line x1="8" y1="21" x2="16" y2="21" />
-          <line x1="12" y1="17" x2="12" y2="21" />
-        </svg>
-        <span class="nav-item-label"
-          [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Devices</span>
-      </a>
-
-      <!-- Predictive Maintenance -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role === 'TECHNICIAN'"
-        [ngClass]="activeTab === 'predictions' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="activeTab = 'predictions'" title="Predictive Maintenance">
-        <span *ngIf="activeTab === 'predictions'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2v20"></path>
-          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-        </svg>
-        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">AI
-          Maintenance</span>
-      </a>
-
-      <!-- My Requests (for technicians) -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role === 'TECHNICIAN'"
-        [ngClass]="activeTab === 'requests' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('requests')" title="My Part Requests">
-        <span *ngIf="activeTab === 'requests'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-          <line x1="16" y1="13" x2="8" y2="13"></line>
-          <line x1="16" y1="17" x2="8" y2="17"></line>
-        </svg>
-        <div class="nav-item-label flex items-center justify-between flex-1 overflow-hidden"
-          [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">
-          <span class="!w-auto !opacity-100">{{ t('Requests') }}</span>
-          <span *ngIf="pendingRequestsCount > 0"
-            class="px-1.5 py-0.5 bg-blue-600 text-white text-[9px] font-bold rounded-full flex-shrink-0">
-            {{ pendingRequestsCount }}
-          </span>
-        </div>
-      </a>
-
-      <!-- Support Tickets -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role !== 'IT_MANAGER'"
-        [ngClass]="activeTab === 'tickets' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('tickets')"
-        title="Support Tickets">
-        <span *ngIf="activeTab === 'tickets'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path
-            d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z">
-          </path>
-          <line x1="12" y1="9" x2="12" y2="15"></line>
-        </svg>
-
-        <span class="nav-item-label"
-          [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Tickets</span>
-      </a>
-
-      <!-- Personal Requests (For All Users) -->
-      <a href="javascript:void(0)" class="nav-item"
-        [ngClass]="activeTab === 'personal-requests' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('personal-requests')" title="Personal Requests">
-        <span *ngIf="activeTab === 'personal-requests'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-          <line x1="16" y1="2" x2="16" y2="6"></line>
-          <line x1="8" y1="2" x2="8" y2="6"></line>
-          <line x1="3" y1="10" x2="21" y2="10"></line>
-          <path d="M8 14h.01"></path>
-          <path d="M12 14h.01"></path>
-          <path d="M16 14h.01"></path>
-          <path d="M8 18h.01"></path>
-          <path d="M12 18h.01"></path>
-          <path d="M16 18h.01"></path>
-        </svg>
-        <span class="nav-item-label"
-          [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Personal Requests</span>
-      </a>
-
-      <!-- Request Management (IT Manager only) -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role === 'IT_MANAGER'"
-        [ngClass]="activeTab === 'request-management' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('request-management')" title="Request Management">
-        <span *ngIf="activeTab === 'request-management'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-          <path d="M12 18v-6"></path>
-          <path d="M9 15l3-3 3 3"></path>
-        </svg>
-        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">
-          Request Management
-        </span>
-      </a>
-
-
-      <!-- User Management (IT Manager only) -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role === 'IT_MANAGER'"
-        [ngClass]="activeTab === 'user-management' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('user-management')" title="User Access Management">
-        <span *ngIf="activeTab === 'user-management'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-          <circle cx="9" cy="7" r="4"></circle>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-        </svg>
-        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">User
-          Access</span>
-      </a>
-
-      <!-- Task Management (IT Manager) -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role === 'IT_MANAGER'"
-        [ngClass]="activeTab === 'task-management' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('task-management')" title="Task Management">
-        <span *ngIf="activeTab === 'task-management'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 11l3 3L22 4" />
-          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-        </svg>
-        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Task
-          Management</span>
-      </a>
-
-      <!-- Equipment Management (IT Manager only) -->
-      <div *ngIf="user?.role === 'IT_MANAGER'">
-        <a href="javascript:void(0)" class="nav-item"
-          [ngClass]="activeTab === 'eq-management' ? 'nav-item-active' : 'nav-item-default'"
-          (click)="navigateToTab('eq-management')" title="Equipment Management">
-          <span *ngIf="activeTab === 'eq-management'" class="nav-item-indicator"></span>
-          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path
-              d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
-            </path>
-            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-            <line x1="12" y1="22.08" x2="12" y2="12"></line>
-          </svg>
-          <span class="nav-item-label-flex"
-            [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Equipment</span>
-          <svg *ngIf="!isSidebarCollapsed" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-            class="nav-chevron" [class.rotate-90]="activeTab === 'eq-management'">
-            <path d="m9 18 6-6-6-6" />
-          </svg>
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Categories</span>
         </a>
-        <div class="nav-sub-list" *ngIf="activeTab === 'eq-management' && !isSidebarCollapsed">
-          <a href="javascript:void(0)" class="nav-sub-item"
-            [ngClass]="selectedEqTab === 'available' ? 'nav-sub-item-active' : 'nav-sub-item-default'"
-            (click)="setEqTab('available')" title="Available Equipment">
-            <div class="nav-sub-dot" [ngClass]="selectedEqTab === 'available' ? 'bg-blue-400' : 'bg-slate-600'"></div>
-            <span>Available Equipment</span>
+
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'suppliers' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('suppliers')" title="Suppliers">
+          <span *ngIf="activeTab === 'suppliers'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Suppliers</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'procurement' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('procurement')" title="Procurement">
+          <span *ngIf="activeTab === 'procurement'" class="nav-item-indicator"></span>
+          <div class="relative">
+            <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /><line x1="12" y1="14" x2="12" y2="18" /><line x1="10" y1="16" x2="14" y2="16" />
+            </svg>
+            <span *ngIf="isSidebarCollapsed && pendingProcurementCount > 0" class="absolute -top-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full bg-emerald-500 ring-2 ring-[var(--bg-sidebar)] text-[7px] font-bold text-white">{{ pendingProcurementCount }}</span>
+          </div>
+          <div class="flex-1 flex items-center justify-between overflow-hidden" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">
+            <span class="nav-item-label !w-auto !opacity-100">Procurement</span>
+            <span *ngIf="pendingProcurementCount > 0" class="px-2 py-0.5 bg-emerald-500 text-white text-[10px] font-bold rounded-full ml-2 flex-shrink-0">{{ pendingProcurementCount }}</span>
+          </div>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'manager-requests' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('manager-requests')" title="Part Requests">
+          <span *ngIf="activeTab === 'manager-requests'" class="nav-item-indicator"></span>
+          <div class="relative">
+            <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span *ngIf="isSidebarCollapsed && pendingRequestsCount > 0" class="absolute -top-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full bg-blue-600 ring-2 ring-[var(--bg-sidebar)] text-[7px] font-bold text-white">{{ pendingRequestsCount }}</span>
+          </div>
+          <div class="flex-1 flex items-center justify-between overflow-hidden" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">
+            <span class="nav-item-label !w-auto !opacity-100">Requests (Parts)</span>
+            <span *ngIf="pendingRequestsCount > 0" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] font-bold rounded-full ml-2 flex-shrink-0">{{ pendingRequestsCount }}</span>
+          </div>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'eq-returns' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('eq-returns')" title="Equipment Returns">
+          <span *ngIf="activeTab === 'eq-returns'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+          </svg>
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Eq. Returns</span>
+        </a>
+      </ng-container>
+
+      <!-- ==================== TECHNICIAN & ADMIN ==================== -->
+      <ng-container *ngIf="user?.role === 'TECHNICIAN' || user?.role === 'ADMIN'">
+        <p class="nav-section-label" *ngIf="!isSidebarCollapsed">Monitoring</p>
+        
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'parts' && selectedResourceFilter === 'Parts' ? 'nav-item-active' : 'nav-item-default'" (click)="setResourceFilter('Parts')" title="Parts">
+          <span *ngIf="activeTab === 'parts' && selectedResourceFilter === 'Parts'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Parts</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'departments' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('departments')" title="Departments">
+          <span *ngIf="activeTab === 'departments'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /><line x1="12" y1="12" x2="12" y2="16" /><line x1="10" y1="14" x2="14" y2="14" />
+          </svg>
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Departments</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'devices' ? 'nav-item-active' : 'nav-item-default'" (click)="openAllDevices()" title="Devices">
+          <span *ngIf="activeTab === 'devices'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />
+          </svg>
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Devices</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'predictions' ? 'nav-item-active' : 'nav-item-default'" (click)="activeTab = 'predictions'" title="Predictive Maintenance">
+          <span *ngIf="activeTab === 'predictions'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">AI Maintenance</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'requests' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('requests')" title="My Part Requests">
+          <span *ngIf="activeTab === 'requests'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <div class="nav-item-label flex items-center justify-between flex-1 overflow-hidden" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">
+            <span class="!w-auto !opacity-100">Requests (Parts)</span>
+          </div>
+        </a>
+      </ng-container>
+
+      <!-- ==================== IT MANAGER & ADMIN ==================== -->
+      <ng-container *ngIf="user?.role === 'IT_MANAGER' || user?.role === 'ADMIN'">
+        <p class="nav-section-label" *ngIf="!isSidebarCollapsed">IT Management</p>
+        
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'parts' && selectedResourceFilter === 'Software' ? 'nav-item-active' : 'nav-item-default'" (click)="setResourceFilter('Software')" title="Software & Licenses">
+          <span *ngIf="activeTab === 'parts' && selectedResourceFilter === 'Software'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Software Licenses</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'request-management' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('request-management')" title="Request Management">
+          <span *ngIf="activeTab === 'request-management'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M12 18v-6"></path><path d="M9 15l3-3 3 3"></path>
+          </svg>
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Request Management</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'user-management' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('user-management')" title="User Access Management">
+          <span *ngIf="activeTab === 'user-management'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">User Access</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'task-management' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('task-management')" title="Task Management">
+          <span *ngIf="activeTab === 'task-management'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Task Management</span>
+        </a>
+
+        <div>
+          <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'eq-management' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('eq-management')" title="Equipment Management">
+            <span *ngIf="activeTab === 'eq-management'" class="nav-item-indicator"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <span class="nav-item-label-flex" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Equipment</span>
+            <svg *ngIf="!isSidebarCollapsed" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="nav-chevron" [class.rotate-90]="activeTab === 'eq-management'">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
           </a>
-          <a href="javascript:void(0)" class="nav-sub-item"
-            [ngClass]="selectedEqTab === 'in-use' ? 'nav-sub-item-active' : 'nav-sub-item-default'"
-            (click)="setEqTab('in-use')" title="In Use">
-            <div class="nav-sub-dot" [ngClass]="selectedEqTab === 'in-use' ? 'bg-blue-400' : 'bg-slate-600'"></div>
-            <span>Equipment In Use</span>
-          </a>
-          <a href="javascript:void(0)" class="nav-sub-item"
-            [ngClass]="selectedEqTab === 'history' ? 'nav-sub-item-active' : 'nav-sub-item-default'"
-            (click)="setEqTab('history')" title="History">
-            <div class="nav-sub-dot" [ngClass]="selectedEqTab === 'history' ? 'bg-blue-400' : 'bg-slate-600'"></div>
-            <span>Assignment History</span>
-          </a>
+          <div class="nav-sub-list" *ngIf="activeTab === 'eq-management' && !isSidebarCollapsed">
+            <a href="javascript:void(0)" class="nav-sub-item" [ngClass]="selectedEqTab === 'available' ? 'nav-sub-item-active' : 'nav-sub-item-default'" (click)="setEqTab('available')" title="Available Equipment">
+              <div class="nav-sub-dot" [ngClass]="selectedEqTab === 'available' ? 'bg-blue-400' : 'bg-slate-600'"></div><span>Available Equipment</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-sub-item" [ngClass]="selectedEqTab === 'in-use' ? 'nav-sub-item-active' : 'nav-sub-item-default'" (click)="setEqTab('in-use')" title="In Use">
+              <div class="nav-sub-dot" [ngClass]="selectedEqTab === 'in-use' ? 'bg-blue-400' : 'bg-slate-600'"></div><span>Equipment In Use</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-sub-item" [ngClass]="selectedEqTab === 'history' ? 'nav-sub-item-active' : 'nav-sub-item-default'" (click)="setEqTab('history')" title="History">
+              <div class="nav-sub-dot" [ngClass]="selectedEqTab === 'history' ? 'bg-blue-400' : 'bg-slate-600'"></div><span>Assignment History</span>
+            </a>
+          </div>
         </div>
-      </div>
+      </ng-container>
 
-      <!-- Admin Dashboard (Admin only) -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role === 'ADMIN'"
-        [ngClass]="activeTab === 'admin-dashboard' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('admin-dashboard')" title="Admin Console">
-        <span *ngIf="activeTab === 'admin-dashboard'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          <circle cx="12" cy="11" r="3"></circle>
-          <path d="M7 20c0-3.3 2.7-6 6-6"></path>
-        </svg>
-        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Admin
-          Console</span>
-      </a>
+      <!-- ==================== ADMIN ONLY ==================== -->
+      <ng-container *ngIf="user?.role === 'ADMIN'">
+        <p class="nav-section-label" *ngIf="!isSidebarCollapsed">Admin System</p>
+        
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'admin-dashboard' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('admin-dashboard')" title="Admin Console">
+          <span *ngIf="activeTab === 'admin-dashboard'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><circle cx="12" cy="11" r="3"></circle><path d="M7 20c0-3.3 2.7-6 6-6"></path>
+          </svg>
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Admin Console</span>
+        </a>
 
-      <!-- Blockchain Audit (Admin only) -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role === 'ADMIN'"
-        [ngClass]="activeTab === 'audit' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('audit')"
-        title="Blockchain Audit">
-        <span *ngIf="activeTab === 'audit'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-        </svg>
-        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Blockchain
-          Audit</span>
-      </a>
-
-      <!-- Equipment Returns (Stock Manager only) -->
-      <a href="javascript:void(0)" class="nav-item" *ngIf="user?.role === 'STOCK_MANAGER'"
-        [ngClass]="activeTab === 'eq-returns' ? 'nav-item-active' : 'nav-item-default'"
-        (click)="navigateToTab('eq-returns')" title="Equipment Returns">
-        <span *ngIf="activeTab === 'eq-returns'" class="nav-item-indicator"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 14 4 9 9 4"></polyline>
-          <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
-        </svg>
-        <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Eq.
-          Returns</span>
-        <div class="nav-item-label flex items-center justify-between flex-1 overflow-hidden"
-          [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">
-          <span class="!w-auto !opacity-100">{{ t('Tickets') }}</span>
-          <span *ngIf="activeTicketCount > 0"
-            class="px-1.5 py-0.5 bg-red-500 text-white text-[9px] font-bold rounded-full flex-shrink-0">
-            {{ activeTicketCount }}
-          </span>
-        </div>
-        <span *ngIf="isSidebarCollapsed && activeTicketCount > 0"
-          class="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-red-500 ring-2 ring-[var(--bg-sidebar)] text-[7px] font-bold text-white">
-          {{ activeTicketCount }}
-        </span>
-      </a>
+        <a href="javascript:void(0)" class="nav-item" [ngClass]="activeTab === 'audit' ? 'nav-item-active' : 'nav-item-default'" (click)="navigateToTab('audit')" title="Blockchain Audit">
+          <span *ngIf="activeTab === 'audit'" class="nav-item-indicator"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span class="nav-item-label" [ngClass]="isSidebarCollapsed ? 'opacity-0 w-0' : 'opacity-100 w-auto'">Blockchain Audit</span>
+        </a>
+      </ng-container>
 
     </nav>
 
@@ -778,7 +532,6 @@
         <div class="flex items-center justify-between mb-6">
           <div>
             <h1 class="greeting-title">{{ t('Good_Morning') }}, {{ user?.firstName || 'Michael' }} 👋</h1>
-            <p class="greeting-sub">{{ t('Inventory_Status') }}</p>
           </div>
           <div class="flex items-center gap-2">
             <span class="role-badge">{{ user?.role || 'User' }}</span>

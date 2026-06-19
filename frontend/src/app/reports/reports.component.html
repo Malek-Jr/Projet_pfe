@@ -11,7 +11,7 @@
       </div>
       <div class="header-text">
         <h1>Reports &amp; Analytics</h1>
-        <p>Dynamic analytics based on real-time IT inventory data</p>
+        <p>{{ roleLabel }} — Dynamic analytics based on real-time data</p>
       </div>
     </div>
     <div class="header-actions">
@@ -33,25 +33,17 @@
         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
         <span>Filters</span>
       </div>
-
       <div class="divider"></div>
-
       <div class="report-chips-wrapper">
         <div class="report-chip all-chip"
              [class.active]="selectedReports.length === availableReports.length"
-             (click)="toggleAllReports()">
-          All
-        </div>
+             (click)="toggleAllReports()">All</div>
         <div *ngFor="let report of availableReports"
              class="report-chip"
              [class.active]="isReportSelected(report)"
-             (click)="toggleReport(report)">
-          {{ report.replace(' Report', '') }}
-        </div>
+             (click)="toggleReport(report)">{{ report }}</div>
       </div>
-
       <div class="divider"></div>
-
       <div class="date-range-wrapper">
         <div class="date-input-group">
           <label>From</label>
@@ -68,7 +60,7 @@
     </div>
   </div>
 
-  <!-- Loading state -->
+  <!-- Loading -->
   <div *ngIf="isLoading" class="loading-state">
     <div class="spinner"></div>
     <p>Loading analytics...</p>
@@ -76,64 +68,18 @@
 
   <ng-container *ngIf="!isLoading">
 
-    <!-- KPIs — horizontal stat-card layout (text left, icon right) -->
+    <!-- KPIs -->
     <div class="kpi-grid">
-
-      <!-- Total Stock Value -->
-      <div class="kpi-card">
+      <div class="kpi-card" *ngFor="let kpi of kpis">
         <div class="kpi-left">
-          <span class="kpi-label">Total Stock Value</span>
+          <span class="kpi-label">{{ kpi.label }}</span>
           <div class="stat-main-row">
-            <p class="kpi-value">{{ kpis.valeurTotale | number:'1.0-0' }} €</p>
-            <span class="kpi-badge badge-blue">Stock</span>
+            <p class="kpi-value" [class.alert-value]="kpi.alert">{{ kpi.value }}</p>
+            <span class="kpi-badge" [ngClass]="kpi.badgeClass">{{ kpi.badge }}</span>
           </div>
         </div>
-        <div class="kpi-icon icon-blue">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        </div>
-      </div>
-
-      <!-- Equipment in Stock -->
-      <div class="kpi-card">
-        <div class="kpi-left">
-          <span class="kpi-label">Equipment in Stock</span>
-          <div class="stat-main-row">
-            <p class="kpi-value">{{ kpis.totalEquipments }}</p>
-            <span class="kpi-badge badge-green">Inventory</span>
-          </div>
-        </div>
-        <div class="kpi-icon icon-green">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-      </div>
-
-      <!-- Pending Requests -->
-      <div class="kpi-card">
-        <div class="kpi-left">
-          <span class="kpi-label">Pending Requests</span>
-          <div class="stat-main-row">
-            <p class="kpi-value" [class.alert-value]="kpis.pendingRequests > 0">{{ kpis.pendingRequests }}</p>
-            <span class="kpi-badge badge-orange">{{ startDate | date:'shortDate' }} – {{ endDate | date:'shortDate' }}</span>
-          </div>
-        </div>
-        <div class="kpi-icon icon-orange">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-      </div>
-
-      <!-- Shelf Alerts -->
-      <div class="kpi-card">
-        <div class="kpi-left">
-          <span class="kpi-label">Shelf Stock Alerts</span>
-          <div class="stat-main-row">
-            <p class="kpi-value" [class.alert-value]="kpis.shelfAlerts > 0">{{ kpis.shelfAlerts }}</p>
-            <span class="kpi-badge" [class.badge-red]="kpis.shelfAlerts > 0" [class.badge-green]="kpis.shelfAlerts === 0">
-              {{ kpis.shelfAlerts > 0 ? 'Critical' : 'OK' }}
-            </span>
-          </div>
-        </div>
-        <div class="kpi-icon" [class.icon-red]="kpis.shelfAlerts > 0" [class.icon-green]="kpis.shelfAlerts === 0">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div class="kpi-icon" [ngClass]="kpi.iconClass">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" [innerHTML]="kpi.icon"></svg>
         </div>
       </div>
     </div>
@@ -141,118 +87,101 @@
     <!-- Charts Grid -->
     <div class="charts-grid-main">
 
-      <!-- 1. Inventory by Category -->
-      <div class="chart-box" *ngIf="showSection('category')">
+      <!-- Chart 1 — Bar -->
+      <div class="chart-box" *ngIf="chart1Data.labels && chart1Data.labels.length > 0">
         <div class="chart-header">
           <div>
-            <h3>Inventory by Category</h3>
-            <p>Equipment distribution by category</p>
+            <h3>{{ chart1Title }}</h3>
+            <p>{{ chart1Sub }}</p>
           </div>
           <div class="chart-icon icon-blue-light">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           </div>
         </div>
         <div class="chart-container">
-          <canvas baseChart [data]="categoryData" [options]="categoryOptions" type="bar"></canvas>
+          <canvas baseChart [data]="chart1Data" [options]="chart1Options" [type]="chart1Type"></canvas>
         </div>
       </div>
 
-      <!-- 2. Distribution by Type -->
-      <div class="chart-box" *ngIf="showSection('type')">
+      <!-- Chart 2 — Doughnut -->
+      <div class="chart-box" *ngIf="chart2Data.labels && chart2Data.labels.length > 0">
         <div class="chart-header">
           <div>
-            <h3>Distribution by Type</h3>
-            <p>IT fleet composition</p>
+            <h3>{{ chart2Title }}</h3>
+            <p>{{ chart2Sub }}</p>
           </div>
           <div class="chart-icon icon-purple-light">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
           </div>
         </div>
         <div class="chart-container">
-          <canvas baseChart [data]="typeData" [options]="typeOptions" type="doughnut"></canvas>
+          <canvas baseChart [data]="chart2Data" [options]="chart2Options" [type]="chart2Type"></canvas>
         </div>
       </div>
 
-      <!-- 3. Part Request Status -->
-      <div class="chart-box" *ngIf="showSection('requests')">
+      <!-- Chart 3 — Request/Ticket Status -->
+      <div class="chart-box" *ngIf="chart3Data.labels && chart3Data.labels.length > 0">
         <div class="chart-header">
           <div>
-            <h3>Part Request Status</h3>
-            <p>Requests from {{ startDate | date:'shortDate' }} to {{ endDate | date:'shortDate' }}</p>
+            <h3>{{ chart3Title }}</h3>
+            <p>{{ chart3Sub }}</p>
           </div>
           <div class="chart-icon icon-orange-light">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           </div>
         </div>
         <div class="chart-container">
-          <canvas baseChart [data]="requestStatusData" [options]="requestStatusOptions" type="bar"></canvas>
+          <canvas baseChart [data]="chart3Data" [options]="chart3Options" [type]="chart3Type"></canvas>
         </div>
       </div>
 
-      <!-- 4. Shelf Usage -->
-      <div class="chart-box" *ngIf="showSection('shelves')">
+      <!-- Chart 4 -->
+      <div class="chart-box" *ngIf="chart4Data.labels && chart4Data.labels.length > 0">
         <div class="chart-header">
           <div>
-            <h3>Shelf Usage</h3>
-            <p>Fill rate per shelf</p>
+            <h3>{{ chart4Title }}</h3>
+            <p>{{ chart4Sub }}</p>
           </div>
           <div class="chart-icon icon-green-light">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           </div>
         </div>
         <div class="chart-container">
-          <canvas baseChart [data]="shelfData" [options]="shelfOptions" type="bar"></canvas>
+          <canvas baseChart [data]="chart4Data" [options]="chart4Options" [type]="chart4Type"></canvas>
         </div>
       </div>
 
-      <!-- 5. Top 5 Most Expensive Equipment -->
-      <div class="chart-box top-list-box" *ngIf="showSection('top5')">
+      <!-- Top Items List -->
+      <div class="chart-box top-list-box" *ngIf="topItems.length > 0">
         <div class="chart-header">
           <div>
-            <h3>Top 5 Most Expensive Equipment</h3>
-            <p>High-value assets in the fleet</p>
+            <h3>{{ topTitle }}</h3>
+            <p>Key items for your role</p>
           </div>
           <div class="chart-icon icon-blue-light">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
         </div>
-        <div class="top-list" *ngIf="topEquipments.length > 0">
-          <div class="list-item" *ngFor="let eq of topEquipments; let i = index">
-            <div class="item-rank" [class.rank-1]="i === 0" [class.rank-2]="i === 1" [class.rank-3]="i === 2">
-              {{ i + 1 }}
+        <div class="top-list">
+          <div class="list-item" *ngFor="let item of topItems">
+            <div class="item-rank" [class.rank-1]="item.rank === 1" [class.rank-2]="item.rank === 2" [class.rank-3]="item.rank === 3">
+              {{ item.rank }}
             </div>
             <div class="item-details">
-              <h4>{{ eq.name }}</h4>
+              <h4>{{ item.title }}</h4>
               <div class="item-meta">
-                <span>{{ eq.brand }}</span>
-                <span class="dot"></span>
-                <span>{{ eq.category }}</span>
-                <span class="dot"></span>
-                <span class="price-text">{{ eq.price | number:'1.0-0' }} €</span>
-                <span class="dot"></span>
-                <span>Qty: {{ eq.qte }}</span>
+                <span>{{ item.sub }}</span>
+                <ng-container *ngIf="item.badge">
+                  <span class="dot"></span>
+                  <span style="font-weight:600; color:#3b82f6;">{{ item.badge }}</span>
+                </ng-container>
+                <ng-container *ngIf="item.value">
+                  <span class="dot"></span>
+                  <span class="price-text">{{ item.value }}</span>
+                </ng-container>
               </div>
             </div>
           </div>
-        </div>
-        <div class="empty-state" *ngIf="topEquipments.length === 0">
-          <p>No equipment with a price specified</p>
-        </div>
-      </div>
-
-      <!-- 6. Supplier Performance -->
-      <div class="chart-box" *ngIf="showSection('suppliers')">
-        <div class="chart-header">
-          <div>
-            <h3>Supplier Performance</h3>
-            <p>Quality rating per supplier (/5)</p>
-          </div>
-          <div class="chart-icon icon-purple-light">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-        </div>
-        <div class="chart-container">
-          <canvas baseChart [data]="supplierData" [options]="supplierOptions" type="bar"></canvas>
         </div>
       </div>
 

@@ -59,6 +59,7 @@ export class EquipmentFormComponent implements OnInit, AfterViewInit {
   installSearchQuery: string = '';
   installAvailableTypes: any[] = [];
   filteredPartsForInstall: Equipment[] = [];
+  showUnassignedWarning: boolean = false;
   private snSubject = new Subject<string>();
 
   equipmentTypes = [
@@ -399,8 +400,7 @@ export class EquipmentFormComponent implements OnInit, AfterViewInit {
 
   get isFormInvalid(): boolean {
     const isBasicInfoMissing = !this.formData.equipmentName || !this.formData.brand || !this.isSerialNumberValid();
-    const isShelfMissingForInStock = (this.formData.status === 'Available' || this.formData.status === 'In Stock') && (!this.formData.shelfId || this.formData.shelfId === '');
-    return isBasicInfoMissing || isShelfMissingForInStock || !this.isSNAvailable || this.isCheckingSN;
+    return isBasicInfoMissing || !this.isSNAvailable || this.isCheckingSN;
   }
 
   loadAllShelves(): void {
@@ -499,6 +499,20 @@ export class EquipmentFormComponent implements OnInit, AfterViewInit {
   }
 
   saveEquipment(): void {
+    if ((this.formData.status === 'Available' || this.formData.status === 'In Stock') && (!this.formData.shelfId || this.formData.shelfId === '')) {
+      this.showUnassignedWarning = true;
+      return;
+    }
+    this.proceedWithSave();
+  }
+
+  confirmUnassigned(): void {
+    this.showUnassignedWarning = false;
+    this.formData.shelfId = 'Unassigned';
+    this.proceedWithSave();
+  }
+
+  proceedWithSave(): void {
     this.isSaving = true;
     const payload = { ...this.formData } as Equipment;
     // Only force qte = 1 for NEW items. For edits, preserve the current quantity (which might be 0).
