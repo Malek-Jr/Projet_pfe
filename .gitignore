@@ -14,5 +14,6 @@ node_modules/
 dist/
 # IDE
 .idea/
-.vscode/.env
+.vscode/
+.env
 application.properties
